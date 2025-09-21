@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Wellness Hub - Your Personal Growth Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-brain"></i>
+                <span>Mental Wellness Hub</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#express" class="nav-link">Express Me</a>
+                <a href="#today" class="nav-link">Today</a>
+                <a href="#timecapsule" class="nav-link">Time Capsule</a>
+                <a href="#psychologist" class="nav-link">Psychologist</a>
+                <a href="#community" class="nav-link">Community</a>
+            </div>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <h1>Your Personal Mental Wellness Journey</h1>
+                <p>Express yourself, grow, and connect with a supportive community designed for your mental health and personal development.</p>
+                <button class="cta-button" onclick="scrollToSection('express')">
+                    <i class="fas fa-play"></i>
+                    Start Your Journey
+                </button>
+            </div>
+            <div class="hero-image">
+                <div class="floating-elements">
+                    <div class="element element-1">🧠</div>
+                    <div class="element element-2">💭</div>
+                    <div class="element element-3">🌟</div>
+                    <div class="element element-4">💚</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Express Me Section -->
+        <section id="express" class="section">
+            <div class="container">
+                <h2 class="section-title">Express Me</h2>
+                <div class="express-grid">
+                    <!-- Mood Tracker -->
+                    <div class="card mood-tracker">
+                        <h3><i class="fas fa-smile"></i> Current Mood</h3>
+                        <div class="mood-selector">
+                            <div class="mood-options">
+                                <div class="mood-option" data-mood="angry" data-value="1">
+                                    <span class="emoji">😠</span>
+                                    <span class="label">Angry</span>
+                                </div>
+                                <div class="mood-option" data-mood="sad" data-value="2">
+                                    <span class="emoji">😢</span>
+                                    <span class="label">Sad</span>
+                                </div>
+                                <div class="mood-option" data-mood="neutral" data-value="3">
+                                    <span class="emoji">😐</span>
+                                    <span class="label">Neutral</span>
+                                </div>
+                                <div class="mood-option" data-mood="happy" data-value="4">
+                                    <span class="emoji">😊</span>
+                                    <span class="label">Happy</span>
+                                </div>
+                                <div class="mood-option" data-mood="excited" data-value="5">
+                                    <span class="emoji">🤩</span>
+                                    <span class="label">Excited</span>
+                                </div>
+                            </div>
+                            <div class="mood-slider">
+                                <input type="range" id="moodRange" min="1" max="5" value="3" class="slider">
+                                <div class="slider-labels">
+                                    <span>1</span>
+                                    <span>2</span>
+                                    <span>3</span>
+                                    <span>4</span>
+                                    <span>5</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="save-mood-btn">Save Mood</button>
+                    </div>
+
+                    <!-- Diary -->
+                    <div class="card diary">
+                        <h3><i class="fas fa-book"></i> Diary of Thoughts</h3>
+                        <textarea id="diaryText" placeholder="Write your thoughts, feelings, or experiences here..."></textarea>
+                        <div class="diary-actions">
+                            <button class="save-diary-btn">Save Entry</button>
+                            <button class="voice-to-text-btn">
+                                <i class="fas fa-microphone"></i>
+                                Voice to Text
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Voice Notes -->
+                    <div class="card voice-notes">
+                        <h3><i class="fas fa-microphone"></i> Voice Notes</h3>
+                        <div class="voice-recorder">
+                            <div class="recording-indicator" id="recordingIndicator">
+                                <div class="pulse"></div>
+                            </div>
+                            <button class="record-btn" id="recordBtn">
+                                <i class="fas fa-microphone"></i>
+                                Start Recording
+                            </button>
+                            <div class="recording-time" id="recordingTime">00:00</div>
+                        </div>
+                        <div class="voice-notes-list" id="voiceNotesList">
+                            <!-- Voice notes will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What's Up for Today Section -->
+        <section id="today" class="section">
+            <div class="container">
+                <h2 class="section-title">What's Up for Today</h2>
+                <div class="today-grid">
+                    <!-- Reverse Psychology -->
+                    <div class="card reverse-psychology">
+                        <h3><i class="fas fa-brain"></i> Reverse Psychology Challenge</h3>
+                        <div class="challenge-content">
+                            <div class="challenge-text">
+                                <p id="challengeText">I bet you can't stay calm for 2 minutes...</p>
+                                <p class="challenge-subtext">Prove me wrong! 😏</p>
+                            </div>
+                            <div class="challenge-timer">
+                                <div class="timer-circle">
+                                    <span id="timerDisplay">120</span>
+                                    <span class="timer-label">seconds</span>
+                                </div>
+                            </div>
+                            <button class="start-challenge-btn" id="startChallengeBtn">Accept Challenge</button>
+                        </div>
+                    </div>
+
+                    <!-- Uncompleted Challenges -->
+                    <div class="card challenges">
+                        <h3><i class="fas fa-tasks"></i> Your Challenges</h3>
+                        <div class="challenges-list" id="challengesList">
+                            <div class="challenge-item">
+                                <div class="challenge-info">
+                                    <h4>Morning Meditation</h4>
+                                    <p>5 minutes of mindfulness</p>
+                                </div>
+                                <button class="complete-btn">Complete</button>
+                            </div>
+                            <div class="challenge-item">
+                                <div class="challenge-info">
+                                    <h4>Gratitude Journal</h4>
+                                    <p>Write 3 things you're grateful for</p>
+                                </div>
+                                <button class="complete-btn">Complete</button>
+                            </div>
+                            <div class="challenge-item">
+                                <div class="challenge-info">
+                                    <h4>Deep Breathing</h4>
+                                    <p>10 deep breaths</p>
+                                </div>
+                                <button class="complete-btn">Complete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Time Capsule Section -->
+        <section id="timecapsule" class="section">
+            <div class="container">
+                <h2 class="section-title">Time Capsule</h2>
+                <div class="timecapsule-tabs">
+                    <button class="tab-btn active" data-tab="past">Past</button>
+                    <button class="tab-btn" data-tab="present">Present</button>
+                    <button class="tab-btn" data-tab="future">Future</button>
+                </div>
+                <div class="timecapsule-content">
+                    <div class="tab-content active" id="past">
+                        <h3>Past Self</h3>
+                        <div class="timecapsule-entries">
+                            <div class="entry">
+                                <div class="entry-date">January 15, 2024</div>
+                                <div class="entry-content">"I was feeling really anxious about the presentation tomorrow. I practiced my speech 5 times and felt more confident."</div>
+                            </div>
+                            <div class="entry">
+                                <div class="entry-date">January 10, 2024</div>
+                                <div class="entry-content">"Had a great day with friends. We went hiking and I felt so peaceful in nature."</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="present">
+                        <h3>Present Self</h3>
+                        <div class="present-mood">
+                            <p>How are you feeling right now?</p>
+                            <div class="quick-mood-selector">
+                                <button class="quick-mood" data-mood="great">Great! 😊</button>
+                                <button class="quick-mood" data-mood="okay">Okay 🙂</button>
+                                <button class="quick-mood" data-mood="struggling">Struggling 😔</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="future">
+                        <h3>Future Self</h3>
+                        <div class="future-goals">
+                            <h4>Goals for Future You</h4>
+                            <div class="goal-item">
+                                <input type="text" placeholder="What do you want to achieve?" class="goal-input">
+                                <button class="add-goal-btn">Add Goal</button>
+                            </div>
+                            <div class="goals-list">
+                                <div class="goal">
+                                    <span>Learn a new language</span>
+                                    <button class="remove-goal">×</button>
+                                </div>
+                                <div class="goal">
+                                    <span>Run a 5K</span>
+                                    <button class="remove-goal">×</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Psychologist Mode Section -->
+        <section id="psychologist" class="section">
+            <div class="container">
+                <h2 class="section-title">Psychologist Mode</h2>
+                <div class="psychologist-grid">
+                    <div class="card ai-chat">
+                        <h3><i class="fas fa-robot"></i> AI Assistant</h3>
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chatMessages">
+                                <div class="message ai-message">
+                                    <div class="message-content">
+                                        Hello! I'm here to help you process your thoughts and feelings. How are you doing today?
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="Type your message...">
+                                <button id="sendMessageBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="escalation-notice">
+                            <p><i class="fas fa-info-circle"></i> If you need professional help, I can connect you with a licensed psychologist.</p>
+                            <button class="escalate-btn">Request Human Support</button>
+                        </div>
+                    </div>
+
+                    <div class="card personality-selector">
+                        <h3><i class="fas fa-user-friends"></i> Choose Your Companion</h3>
+                        <div class="personality-options">
+                            <div class="personality-card" data-personality="peer">
+                                <div class="personality-icon">👥</div>
+                                <h4>Peer</h4>
+                                <p>Someone who understands your struggles and walks alongside you</p>
+                            </div>
+                            <div class="personality-card" data-personality="buddy">
+                                <div class="personality-icon">🤝</div>
+                                <h4>Buddy</h4>
+                                <p>A supportive friend who encourages and motivates you</p>
+                            </div>
+                            <div class="personality-card" data-personality="guider">
+                                <div class="personality-icon">🧭</div>
+                                <h4>Guider</h4>
+                                <p>A wise mentor who provides guidance and direction</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Section -->
+        <section id="community" class="section">
+            <div class="container">
+                <h2 class="section-title">Community</h2>
+                <div class="community-tabs">
+                    <button class="community-tab active" data-community="learn">Learn</button>
+                    <button class="community-tab" data-community="heal">Heal</button>
+                    <button class="community-tab" data-community="grow">Grow</button>
+                    <button class="community-tab" data-community="lead">Lead</button>
+                    <button class="community-tab" data-community="guide">Guide</button>
+                    <button class="community-tab" data-community="share">Share</button>
+                </div>
+                <div class="community-content">
+                    <div class="community-section active" id="learn">
+                        <h3>Learning Together</h3>
+                        <div class="post-composer">
+                            <textarea placeholder="Share what you've learned or ask a question..."></textarea>
+                            <div class="post-actions">
+                                <button class="think-before-post">
+                                    <i class="fas fa-pause"></i>
+                                    Think Before Posting
+                                </button>
+                                <button class="post-btn">Post</button>
+                            </div>
+                        </div>
+                        <div class="posts-feed">
+                            <div class="post">
+                                <div class="post-header">
+                                    <div class="user-info">
+                                        <div class="avatar">A</div>
+                                        <span>Anonymous User</span>
+                                    </div>
+                                    <span class="post-time">2 hours ago</span>
+                                </div>
+                                <div class="post-content">
+                                    <p>Just learned about the 4-7-8 breathing technique. It's amazing how such a simple practice can help with anxiety!</p>
+                                </div>
+                                <div class="post-actions">
+                                    <button class="like-btn"><i class="fas fa-heart"></i> 12</button>
+                                    <button class="comment-btn"><i class="fas fa-comment"></i> 3</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Think Before Posting Modal -->
+    <div class="modal" id="thinkModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Think Before Posting</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Take a moment to reflect on your post:</p>
+                <div class="reflection-questions">
+                    <div class="question">
+                        <label>Is this helpful to others?</label>
+                        <input type="checkbox" id="helpful">
+                    </div>
+                    <div class="question">
+                        <label>Am I sharing from a place of kindness?</label>
+                        <input type="checkbox" id="kindness">
+                    </div>
+                    <div class="question">
+                        <label>Would I want to read this if I were struggling?</label>
+                        <input type="checkbox" id="empathy">
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="edit-post-btn">Edit Post</button>
+                    <button class="post-anyway-btn">Post Anyway</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
